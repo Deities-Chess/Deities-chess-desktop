@@ -57,10 +57,11 @@ full screen and saved settings work (on Linux, run it as `xvfb-run -a npm test`)
 1. Update the website and publish it as usual.
 2. Set the same version in `package.json` here (the website's version is `VER` in `js/figures.js`). The build stops
    if they differ, because online games need the same version on both sides.
-3. Commit, then push a tag: `git tag v1.6.1 && git push origin v1.6.1`.
+3. Commit and push. Then on GitHub open **Releases → Draft a new release**, type the tag (for example `v1.6.1`),
+   choose **Create new tag on publish**, give it a title and click **Publish release**.
 
-GitHub then builds the Windows and macOS apps on its own machines and publishes them under Releases (see
-`.github/workflows/build.yml`). You can also run the workflow by hand under **Actions → Build desktop apps → Run
+GitHub then builds the Windows and macOS apps on its own machines and attaches them to that release, in about
+15 minutes (see `.github/workflows/build.yml`). You can also run the workflow by hand under **Actions → Build desktop apps → Run
 workflow**: the files are then attached to the run as a download.
 
 ### Signing (optional)
