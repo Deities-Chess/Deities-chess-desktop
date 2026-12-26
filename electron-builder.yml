@@ -1,0 +1,68 @@
+# Installers for Deities Chess: see README.md
+appId: io.github.deitieschess.desktop
+productName: Deities Chess
+copyright: Made by Nathan Borkovec and Marvin Schunke · GPL-3.0
+directories:
+  output: dist
+  buildResources: build
+files:
+  - src/**
+  - game/**
+  - assets/**
+  - build/icon.png
+  - package.json
+  - LICENSE
+asar: true
+electronLanguages: [en-US, en-GB]
+
+win:
+  icon: build/icon.ico
+  target: [nsis, portable]
+  artifactName: Deities-Chess-${version}-Windows-${arch}-${target}.${ext}
+  # Signing: set WIN_CSC_LINK and WIN_CSC_KEY_PASSWORD (GitHub secrets) to sign with a certificate
+  signAndEditExecutable: true
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Deities Chess
+  uninstallDisplayName: Deities Chess
+  license: LICENSE
+  artifactName: Deities-Chess-${version}-Windows-${arch}-Setup.${ext}
+  # The game's saved settings and progress stay when the app is uninstalled
+  deleteAppDataOnUninstall: false
+portable:
+  artifactName: Deities-Chess-${version}-Windows-${arch}-Portable.${ext}
+
+mac:
+  icon: build/icon.icns
+  category: public.app-category.board-games
+  target:
+    - target: dmg
+      arch: [universal]
+  artifactName: Deities-Chess-${version}-macOS-${arch}.${ext}
+  # Signing and notarising: set CSC_LINK, CSC_KEY_PASSWORD, APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD and
+  # APPLE_TEAM_ID (GitHub secrets). Without them the app is built unsigned.
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  minimumSystemVersion: "12.0"
+dmg:
+  title: Deities Chess ${version}
+  background: build/dmg-background.png
+  window: { width: 600, height: 400 }
+  contents:
+    - { x: 160, y: 200, type: file }
+    - { x: 440, y: 200, type: link, path: /Applications }
+
+linux:
+  executableName: deities-chess
+  icon: build/icon.png
+  category: Game
+  target: [AppImage]
+  artifactName: Deities-Chess-${version}-Linux-${arch}.${ext}
+
+publish: null

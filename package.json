@@ -1,0 +1,26 @@
+{
+  "name": "deities-chess-desktop",
+  "productName": "Deities Chess",
+  "version": "1.6.1",
+  "description": "Deities Chess for Windows and macOS: chess with the powers of the gods.",
+  "author": "Nathan Borkovec and Marvin Schunke",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://deities-chess.github.io/Deities-chess/",
+  "main": "src/main/main.js",
+  "private": true,
+  "scripts": {
+    "sync-game": "node scripts/sync-game.js",
+    "start": "npm run sync-game && electron .",
+    "icons": "node scripts/make-icons.js",
+    "dist:win": "npm run sync-game && electron-builder --win --x64 && electron-builder --win --arm64",
+    "dist:mac": "npm run sync-game && electron-builder --mac --universal",
+    "dist:linux": "npm run sync-game && electron-builder --linux --x64",
+    "test": "node scripts/smoke-test.js"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "playwright": "^1.63.0",
+    "png2icons": "^2.0.1"
+  }
+}
