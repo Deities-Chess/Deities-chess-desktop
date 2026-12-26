@@ -29,10 +29,15 @@ jobs:
     name: Test (Linux)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with: { repository: "${{ env.GAME_REPO }}", ref: "${{ env.GAME_REF }}", path: game-src }
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      # The website repository uses SHA-256 object names, which actions/checkout can't read, so plain git it is
+      - name: Get the game
+        shell: bash
+        run: |
+          git clone --filter=blob:none "https://github.com/$GAME_REPO" game-src
+          git -C game-src checkout --quiet "$GAME_REF"
+          git -C game-src log -1 --format="Game at %h: %s"
+      - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: node scripts/sync-game.js game-src --strict
@@ -50,10 +55,15 @@ jobs:
           - { name: macOS, os: macos-latest }
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with: { repository: "${{ env.GAME_REPO }}", ref: "${{ env.GAME_REF }}", path: game-src }
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      # The website repository uses SHA-256 object names, which actions/checkout can't read, so plain git it is
+      - name: Get the game
+        shell: bash
+        run: |
+          git clone --filter=blob:none "https://github.com/$GAME_REPO" game-src
+          git -C game-src checkout --quiet "$GAME_REF"
+          git -C game-src log -1 --format="Game at %h: %s"
+      - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - name: Copy the game in
