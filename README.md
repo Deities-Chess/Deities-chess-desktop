@@ -27,8 +27,8 @@ The `Portable.exe` files run without installing.
 
 ## What the app does
 
-- Everything the website does: games on one screen, against the Ultimate Deity (Stockfish) and the Jester, online
-  games, accounts and the leaderboard, puzzles, the tutorial, game review and themes.
+- Everything the website does: games on one screen, against Reficul (Stockfish) and the Jester, the campaign, online
+  games with friends, accounts and the leaderboard, puzzles, the tutorial, game review and themes.
 - **Offline:** everything except online games, accounts and the leaderboard. The fonts and the music come with the
   app, so it looks and sounds the same without an internet connection.
 - **Full screen:** F11 on Windows, Ctrl+Cmd+F on macOS, or View → Toggle Full Screen. Esc leaves full screen.

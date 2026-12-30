@@ -73,7 +73,7 @@ async function start() {
   );
   check("music plays", !!mus && !mus.paused && mus.t > 0, JSON.stringify(mus));
 
-  // A game against the computer, from the Ultimate Deity page
+  // A game against the computer, from the Reficul page
   await win.evaluate(() => go("ai"));
   await win.waitForLoadState("load");
   await win.waitForTimeout(1000);
