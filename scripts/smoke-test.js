@@ -69,7 +69,10 @@ async function start() {
 
   await win.waitForTimeout(1500);
   const mus = await win.evaluate(
-    () => MUS.el && { paused: MUS.el.paused, t: MUS.el.currentTime, dur: MUS.el.duration },
+    () => {
+      const el = MUS.now && MUS.tr[MUS.now].el; // the piece that belongs to this page
+      return el && { piece: MUS.now, paused: el.paused, t: el.currentTime, dur: el.duration };
+    },
   );
   check("music plays", !!mus && !mus.paused && mus.t > 0, JSON.stringify(mus));
 
